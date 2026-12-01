@@ -1,9 +1,27 @@
-# CG-CRN for composite property prediction
+# HydroMorph-AI
 
-Checkpoint-gated chaperone residual network: physics baseline + boosted residual + ensemble-spread gate + material passport.
+Software-only simulation accompanying the paper *HydroMorph-AI: Spatio-Temporal
+Morphokinetic Deep Learning for Marine Renewable Energy Component Selection and
+Offshore Predictive Maintenance*.
 
-- Dataset (UCI Concrete Compressive Strength): https://archive.ics.uci.edu/ml/machine-learning-databases/concrete/compressive/Concrete_Data.xls
-- Run: `pip install -r requirements.txt && python cgcrn_pipeline.py`
-- Output: metric table (replace the sample values in the paper) plus `passport.csv`.
-- Paper figures are LaTeX/pgfplots in `main.tex`; all dashboard values are illustrative until replaced by this script's output.
-- Licence: BSD-3-Clause suggested (add a LICENSE file).
+## Run
+```bash
+pip install -r requirements.txt
+python hydromorph_ai.py
+```
+Writes `hydromorph_dataset.csv` (Hs, Td, W, P, b, d, h, z, h_tilde) and
+`hydromorph_metrics.json`. Runs in seconds on a free Colab notebook.
+
+## Data
+NOAA National Data Buoy Center, station 46022:
+- Station page: https://www.ndbc.noaa.gov/station_page.php?station=46022
+- Realtime feed: https://www.ndbc.noaa.gov/data/realtime2/46022.txt
+- Archive: https://www.ndbc.noaa.gov/data/historical/stdmet/
+
+If the feed is unreachable the script uses a seeded synthetic generator with the same fields.
+
+## Notes
+- The ConvLSTM + attention encoder is replaced by a ridge regressor on lagged features so that
+  only numpy/pandas are required. Metrics printed by the script come from this simulation and
+  will not match the illustrative sample values in the manuscript exactly.
+- The 15 dashboard panels in the manuscript are LaTeX/pgfplots drawings of sample values.
